@@ -1,0 +1,814 @@
+/* Design Tokens */
+:root {
+    /* Cores */
+    --primary: #424D7C;
+    --secondary: #98798C;
+    --paper: #DFDFDD;
+    --taupe: #7B7460;
+    --white: #FFFFFF;
+    --black: #1A1A1A;
+    --gray-light: #F5F5F5;
+    --overlay-dark: rgba(66, 77, 124, 0.85);
+    --overlay-light: rgba(223, 223, 221, 0.9);
+
+    /* Tipografia */
+    --font-sans: 'Roboto', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+
+    /* Espaçamento */
+    --container: 320px;
+    --gutter: 24px;
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 48px;
+    --space-6: 64px;
+    --space-7: 80px;
+    --space-8: 100px;
+
+    /* Outros */
+    --radius: 12px;
+    --radius-pill: 999px;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--black);
+    background-color: var(--white);
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Layout Utilities */
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+
+.section {
+    padding: var(--space-6) 0;
+}
+
+.section.dark {
+    color: var(--white);
+}
+
+/* Typography Utilities */
+h1, h2, h3 {
+    font-family: var(--font-serif);
+    line-height: 1.2;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    color: var(--secondary);
+    margin-bottom: var(--space-4);
+    text-align: left;
+}
+
+.dark .section-title {
+    color: var(--white);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-height: 44px;
+    text-align: center;
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+    color: var(--white);
+}
+
+.btn-outline {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-white {
+    background-color: var(--white);
+    color: var(--secondary);
+}
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+/* Topbar */
+#topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: var(--space-2) 0;
+    box-shadow: var(--shadow);
+}
+
+.topbar-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    padding: var(--space-8) 0 var(--space-6);
+    background-image: linear-gradient(rgba(223, 223, 221, 0.85), rgba(223, 223, 221, 0.85)), url('https://i.ibb.co/k2dSxMqg/fundo-cabecalho.png');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+}
+
+.hero-supra {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-1);
+}
+
+.dark .hero-supra,
+.dark .price-label {
+    color: var(--white);
+}
+
+.hero-title {
+    font-size: 2.8rem;
+    color: var(--secondary);
+    margin-bottom: var(--space-2);
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    color: var(--primary);
+    max-width: 400px;
+    margin: 0 auto var(--space-4);
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1);
+    margin-bottom: var(--space-5);
+}
+
+.pill {
+    background-color: var(--taupe);
+    color: var(--white);
+    padding: 6px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.hero-book {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    margin-bottom: var(--space-5);
+    text-align: left;
+}
+
+.book-img {
+    width: 80px;
+    box-shadow: var(--shadow);
+}
+
+.book-info h3 {
+    font-size: 1.2rem;
+    color: var(--primary);
+    margin-bottom: var(--space-1);
+}
+
+.book-info p {
+    font-size: 0.85rem;
+    margin-bottom: var(--space-1);
+}
+
+.book-info strong {
+    font-size: 0.9rem;
+    color: var(--primary);
+}
+
+.hero-price {
+    margin-bottom: var(--space-4);
+}
+
+.price-label {
+    font-size: 1.5rem;
+    font-family: var(--font-serif);
+    color: var(--primary);
+}
+
+.price-value {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--secondary);
+    text-shadow: 1px 1px 10px rgba(0,0,0,0.05);
+}
+
+.dark .price-value {
+    color: var(--white);
+}
+
+.price-sub {
+    font-size: 1.2rem;
+    color: var(--secondary);
+}
+
+.hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.hero-footer {
+    font-size: 0.85rem;
+    color: var(--primary);
+    opacity: 0.8;
+    margin-top: var(--space-4);
+}
+
+/* Para Quem Section */
+#para-quem {
+    background-color: var(--paper);
+}
+
+.section-text p {
+    margin-bottom: var(--space-3);
+}
+
+.custom-list {
+    margin-bottom: var(--space-3);
+}
+
+.custom-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: var(--space-2);
+}
+
+.custom-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+.disclaimer {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--taupe);
+}
+
+/* Como Funciona Section */
+#como-funciona {
+    background-image: linear-gradient(var(--overlay-dark), var(--overlay-dark)), url('https://i.ibb.co/k2dSxMqg/fundo-cabecalho.png');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+}
+
+.section-description {
+    font-size: 1.1rem;
+    margin-bottom: var(--space-4);
+}
+
+.how-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: var(--space-4) 0;
+}
+
+.how-card {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    text-align: left;
+}
+
+.how-card h4 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    margin-bottom: var(--space-1);
+    color: var(--white);
+}
+
+.how-card p {
+    font-size: 0.9rem;
+    color: var(--white);
+    opacity: 0.9;
+}
+
+/* Temas Section */
+#temas {
+    background-image: linear-gradient(var(--overlay-light), var(--overlay-light)), url('https://i.ibb.co/SkyFHxD/fundo-palavras.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.themes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.theme-pill {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 8px 20px;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 500;
+    background-color: var(--white);
+}
+
+/* Valor Section */
+#valor {
+    background-color: var(--secondary);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+#valor::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://i.ibb.co/h1fSJ7nY/fundo-textura.png');
+    background-size: cover;
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+#valor .section-title {
+    color: var(--white);
+}
+
+.cards-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+.value-card {
+    background-color: var(--primary);
+    padding: var(--space-4);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.value-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: var(--space-2);
+    color: var(--secondary);
+}
+
+.value-list li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: var(--space-2);
+    font-size: 0.95rem;
+}
+
+.value-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary);
+    border-radius: 50%;
+}
+
+/* CTA Preco Section */
+#cta-preco {
+    background-color: var(--primary);
+    text-align: center;
+    padding: var(--space-7) 0;
+}
+
+.divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--secondary);
+    border: none;
+    margin: var(--space-4) 0;
+}
+
+/* Coordenadora Section */
+.coord-image-wrapper {
+    margin-bottom: var(--space-4);
+    border-radius: 100px 100px 0 0;
+    overflow: hidden;
+}
+
+.coord-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3/2;
+    object-fit: cover;
+}
+
+.coord-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-1);
+    border-bottom: 1px solid var(--primary);
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+.coord-name {
+    font-size: 2.8rem;
+    color: var(--secondary);
+    margin: var(--space-2) 0 var(--space-1);
+}
+
+.coord-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: var(--space-4);
+}
+
+.coord-bio p {
+    margin-bottom: var(--space-3);
+    color: var(--taupe);
+}
+
+/* Inscricao Section */
+.steps-list {
+    margin-bottom: var(--space-5);
+}
+
+.step {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.step-number {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background-color: var(--secondary);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.step-content h3 {
+    font-size: 1.2rem;
+    color: var(--primary);
+    margin-bottom: var(--space-1);
+}
+
+.step-content p {
+    font-size: 0.95rem;
+    color: var(--taupe);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: var(--space-4) 0;
+    text-align: center;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.quote-box {
+    text-align: center;
+    padding: var(--space-4) 0;
+}
+
+.quote-box p {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--primary);
+    font-style: italic;
+}
+
+/* Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        transition: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Desktop Styles */
+.desktop-only {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --container: 1100px;
+        --gutter: 40px;
+    }
+
+    .section-title {
+        font-size: 2.65rem;
+        color: var(--secondary);
+        margin-bottom: var(--space-4);
+        text-align: left;
+    }
+
+    .desktop-only {
+        display: block;
+    }
+
+    .container {
+        max-width: var(--container);
+    }
+
+    /* Topbar Desktop */
+    .topbar-info {
+        display: flex;
+        gap: var(--space-2);
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .topbar-info .sep {
+        opacity: 0.3;
+    }
+
+    /* Hero Desktop */
+    .hero {
+        text-align: center;
+        padding: var(--space-8) 0;
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        background-position: center center;
+    }
+
+    .hero-title {
+        font-size: 4.5rem;
+    }
+
+    .hero-description {
+        margin: 0 auto var(--space-4);
+        max-width: 600px;
+    }
+
+    .hero-content {
+        display: block;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .hero-tags {
+        justify-content: center;
+    }
+
+    .hero-book {
+        max-width: 450px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        flex-direction: row;
+        justify-content: center;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions .btn {
+        flex: 1;
+    }
+
+    /* Para Quem Desktop */
+    #para-quem .container {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: var(--space-8);
+        align-items: start;
+    }
+
+    /* Como Funciona Desktop */
+    .how-cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-3);
+        margin: var(--space-5) 0;
+    }
+
+    .how-card {
+        background-color: var(--secondary);
+        padding: var(--space-3);
+        border-radius: var(--radius);
+        text-align: left;
+        opacity: 0.8;
+    }
+
+    .how-card h4 {
+        font-family: var(--font-serif);
+        font-size: 1.2rem;
+        margin-bottom: var(--space-1);
+    }
+
+    .how-card p {
+        font-size: 0.85rem;
+    }
+
+    /* Temas Desktop */
+    #temas .container {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: var(--space-8);
+        align-items: center;
+    }
+
+    .themes-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-2);
+    }
+
+    /* Valor Desktop */
+    .cards-stack {
+        flex-direction: row;
+    }
+
+    .value-card {
+        flex: 1;
+    }
+
+    .value-list {
+        display: flex;
+        justify-content: center;
+        gap: var(--space-6);
+        margin-top: var(--space-4);
+    }
+
+    /* CTA Preco Desktop */
+    #cta-preco .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    #cta-preco .divider {
+        width: 80px;
+        height: 2px;
+        margin: var(--space-4) auto;
+    }
+
+    #cta-preco .hero-title {
+        font-size: 3.5rem;
+    }
+
+    /* Coordenadora Desktop */
+    #coordenadora .container {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: var(--space-8);
+        align-items: center;
+        text-align: left;
+    }
+
+    .coord-image-wrapper {
+        grid-column: 2;
+        margin-bottom: 0;
+    }
+
+    .coord-text-wrapper {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    /* Como Participar Desktop */
+    .inscricao-grid {
+        display: flex;
+        justify-content: center;
+        text-align: left;
+    }
+
+    .inscricao-content {
+        max-width: 650px;
+    }
+
+    .inscricao-image {
+        display: none !important;
+    }
+
+    .rounded {
+        border-radius: 100px;
+    }
+
+    /* Quote Desktop */
+    .quote-box {
+        border: 1px solid var(--primary);
+        padding: var(--space-6);
+        border-radius: 40px;
+        text-align: center;
+    }
+
+    .quote-box p {
+        font-family: var(--font-serif);
+        font-size: 2.5rem;
+        color: var(--primary);
+    }
+}
